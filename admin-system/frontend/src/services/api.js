@@ -3,8 +3,8 @@ import { getStoredAuth, removeStoredAuth } from '../utils/auth'
 
 // Create axios instance
 const api = axios.create({
-  baseURL: process.env.NODE_ENV === 'development' 
-    ? 'http://localhost:5001/api/v1' 
+  baseURL: process.env.NODE_ENV === 'development'
+    ? 'http://localhost:8000/api/v1'
     : '/api/v1',
   timeout: 30000,
   headers: {
