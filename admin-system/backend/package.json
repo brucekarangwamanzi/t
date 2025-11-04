@@ -1,0 +1,41 @@
+{
+  "name": "tuma-admin-backend",
+  "version": "1.0.0",
+  "description": "Admin Control System Backend for Tuma-Africa Link Cargo",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 stop tuma-admin-backend",
+    "pm2:restart": "pm2 restart tuma-admin-backend",
+    "pm2:logs": "pm2 logs tuma-admin-backend"
+  },
+  "keywords": ["admin", "cms", "tuma-africa", "backend"],
+  "author": "Tuma-Africa Link Cargo",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^8.0.3",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.1.5",
+    "multer": "^1.4.5-lts.1",
+    "sharp": "^0.33.1",
+    "dotenv": "^16.3.1",
+    "express-validator": "^7.0.1",
+    "compression": "^1.7.4",
+    "morgan": "^1.10.0",
+    "cloudinary": "^1.41.0",
+    "aws-sdk": "^2.1506.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

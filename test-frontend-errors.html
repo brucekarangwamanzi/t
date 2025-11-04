@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Error Test</title>
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+</head>
+<body>
+    <h1>Frontend Error Test</h1>
+    <div id="results"></div>
+
+    <script>
+        const results = document.getElementById('results');
+        
+        function log(message) {
+            results.innerHTML += '<p>' + message + '</p>';
+            console.log(message);
+        }
+
+        // Test 1: Check if Socket.IO is loaded
+        log('1. Testing Socket.IO availability...');
+        if (typeof io !== 'undefined') {
+            log('✅ Socket.IO is loaded');
+            
+            try {
+                const socket = io('http://localhost:5000', {
+                    auth: { token: 'test-token' }
+                });
+                log('✅ Socket.IO connection attempt successful');
+                
+                socket.on('connect', () => {
+                    log('✅ Socket.IO connected');
+                });
+                
+                socket.on('connect_error', (error) => {
+                    log('⚠️ Socket.IO connection error: ' + error.message);
+                });
+                
+            } catch (error) {
+                log('❌ Socket.IO initialization error: ' + error.message);
+            }
+        } else {
+            log('❌ Socket.IO is not loaded');
+        }
+
+        // Test 2: Check API connectivity
+        log('2. Testing API connectivity...');
+        fetch('http://localhost:5000/api/health')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    log('✅ API is accessible');
+                } else {
+                    log('❌ API returned error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                log('❌ API connection failed: ' + error.message);
+            });
+
+        // Test 3: Check if all required elements exist
+        log('3. Testing required DOM elements...');
+        const requiredElements = [
+            'total-orders', 'orders-section', 'chat-section', 
+            'orderDetailsModal', 'updateOrderStatusModal'
+        ];
+        
+        setTimeout(() => {
+            requiredElements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    log('✅ Element #' + id + ' exists');
+                } else {
+                    log('⚠️ Element #' + id + ' not found (may be in main app)');
+                }
+            });
+        }, 1000);
+    </script>
+</body>
+</html>

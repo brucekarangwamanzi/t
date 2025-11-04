@@ -1,0 +1,48 @@
+{
+  "companyInfo": {
+    "name": "Test Company"
+  },
+  "heroSection": {
+    "type": "image_slides",
+    "imageSlides": [
+      {
+        "url": "http://localhost:5001/uploads/hero/images-1762183067536-422568884.jpeg",
+        "alt": "Hero image 1",
+        "title": "",
+        "subtitle": "",
+        "ctaText": "",
+        "ctaLink": "",
+        "order": 0
+      }
+    ],
+    "heroVideo": null
+  },
+  "theme": {
+    "primaryColor": "#3b82f6",
+    "secondaryColor": "#6b7280",
+    "accentColor": "#10b981",
+    "backgroundColor": "#ffffff",
+    "textColor": "#111827",
+    "mode": "light"
+  },
+  "seo": {
+    "title": "Tuma-Africa Link Cargo - Connecting Africa to the World",
+    "description": "Leading cargo and logistics company providing reliable shipping services across Africa and beyond.",
+    "keywords": "cargo, logistics, shipping, africa, freight",
+    "ogTitle": "",
+    "ogDescription": "",
+    "ogImage": "",
+    "twitterCard": "summary_large_image",
+    "twitterTitle": "",
+    "twitterDescription": "",
+    "twitterImage": "",
+    "canonicalUrl": "",
+    "robots": "index,follow"
+  },
+  "logos": {
+    "light": "",
+    "dark": "",
+    "favicon": ""
+  },
+  "backgroundImage": ""
+}
